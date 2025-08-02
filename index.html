@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>探索世界 - 旅游目的地推荐</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+        header {
+            background: linear-gradient(135deg, #3498db, #2c3e50);
+            color: white;
+            padding: 1rem 0;
+            text-align: center;
+        }
+        nav {
+            background-color: #2c3e50;
+            padding: 0.5rem 0;
+        }
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+        }
+        nav ul li {
+            margin: 0 1rem;
+        }
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+        nav ul li a:hover {
+            background-color: #3498db;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+        .hero {
+            background: url('https://images.unsplash.com/photo-1469854523086-cc02fe5d8800') center/cover;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            position: relative;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+        }
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        .btn {
+            display: inline-block;
+            background-color: #3498db;
+            color: white;
+            padding: 0.7rem 1.5rem;
+            text-decoration: none;
+            border-radius: 4px;
+            margin-top: 1rem;
+            transition: background-color 0.3s;
+        }
+        .btn:hover {
+            background-color: #2980b9;
+        }
+        .destinations {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        .destination-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+        .destination-card:hover {
+            transform: translateY(-5px);
+        }
+        .destination-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        .card-content {
+            padding: 1.5rem;
+        }
+        .card-content h3 {
+            margin-bottom: 0.5rem;
+            color: #2c3e50;
+        }
+        footer {
+            background-color: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 1.5rem 0;
+            margin-top: 2rem;
+        }
+		.travel-experiences {
+		        margin: 4rem 0;
+		        padding: 2rem 0;
+		        border-top: 1px solid #eee;
+		    }
+		    
+		    .travel-experiences h2 {
+		        text-align: center;
+		        color: #2c3e50;
+		        margin-bottom: 2rem;
+		        font-size: 2rem;
+		    }
+		    
+		    .experience-grid {
+		        display: grid;
+		        grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+		        gap: 2rem;
+		        margin-bottom: 3rem;
+		    }
+		    
+		    .experience-card {
+		        background: white;
+		        border-radius: 10px;
+		        overflow: hidden;
+		        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+		        transition: transform 0.3s;
+		    }
+		    
+		    .experience-card:hover {
+		        transform: translateY(-5px);
+		    }
+		    
+		    .user-info {
+		        display: flex;
+		        align-items: center;
+		        padding: 1.2rem;
+		    }
+		    
+		    .avatar {
+		        width: 50px;
+		        height: 50px;
+		        border-radius: 50%;
+		        margin-right: 1rem;
+		        object-fit: cover;
+		    }
+		    
+		    .user-info h4 {
+		        margin: 0;
+		        color: #2c3e50;
+		    }
+		    
+		    .location {
+		        color: #7f8c8d;
+		        font-size: 0.9rem;
+		        margin-top: 0.2rem;
+		    }
+		    
+		    .experience-img {
+		        width: 100%;
+		        height: 200px;
+		        object-fit: cover;
+		    }
+		    
+		    .experience-content {
+		        padding: 1.2rem;
+		    }
+		    
+		    .experience-content h3 {
+		        color: #3498db;
+		        margin-top: 0;
+		    }
+		    
+		    .experience-content p {
+		        color: #555;
+		        line-height: 1.6;
+		    }
+		    
+		    .tags {
+		        margin-top: 1rem;
+		    }
+		    
+		    .tags span {
+		        display: inline-block;
+		        background: #f1f8fe;
+		        color: #3498db;
+		        padding: 0.3rem 0.8rem;
+		        border-radius: 20px;
+		        font-size: 0.8rem;
+		        margin-right: 0.5rem;
+		    }
+		    
+		    .interaction {
+		        display: flex;
+		        border-top: 1px solid #eee;
+		        padding: 0.8rem 1.2rem;
+		    }
+		    
+		    .like-btn, .comment-btn {
+		        background: none;
+		        border: none;
+		        cursor: pointer;
+		        font-size: 1rem;
+		        margin-right: 1.5rem;
+		        color: #7f8c8d;
+		        transition: color 0.3s;
+		    }
+		    
+		    .like-btn:hover, .comment-btn:hover {
+		        color: #3498db;
+		    }
+		    
+		    .share-experience {
+		        text-align: center;
+		        background: #f8f9fa;
+		        padding: 2rem;
+		        border-radius: 10px;
+		        max-width: 800px;
+		        margin: 0 auto;
+		    }
+		    
+		    .share-experience h3 {
+		        color: #2c3e50;
+		        margin-top: 0;
+		    }
+		    
+		    .share-btn {
+		        background: #3498db;
+		        color: white;
+		        border: none;
+		        padding: 0.8rem 2rem;
+		        font-size: 1rem;
+		        border-radius: 50px;
+		        cursor: pointer;
+		        transition: background 0.3s;
+		        margin-top: 1rem;
+		    }
+		    
+		    .share-btn:hover {
+		        background: #2980b9;
+		    }
+			.xr {
+			    display: inline-block;
+			    background-color: #3498db;
+			    color: white;
+			    text-decoration: none;
+			}
+    </style>
+</head>
+<body>
+    <header>
+        <h1>探索世界</h1>
+        <p>发现您梦想中的旅游目的地</p>
+    </header>
+    <nav>
+        <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="attractions.html">景点推荐</a></li>
+            <li><a href="guide.html">旅游攻略</a></li>
+        </ul>
+    </nav>
+    <div class="hero">
+        <div class="hero-content">
+            <h1>开启您的冒险之旅</h1>
+            <p>探索世界上最美丽的地方，创造难忘的回忆</p>
+            <a href="#destinations" class="btn">探索目的地</a>
+        </div>
+    </div>
+    <div class="container">
+        <section id="destinations">
+            <h2>热门目的地推荐</h2>
+            <div class="destinations">
+                <div class="destination-card">
+                    <img src="https://images.unsplash.com/photo-1503917988258-f87a78e3c995" alt="巴黎">
+                    <div class="card-content">
+                        <h3>巴黎，法国</h3>
+                        <p>浪漫之都巴黎以其标志性的埃菲尔铁塔、卢浮宫和香榭丽舍大街闻名于世。</p>
+                        <a href="attractions.html#paris" class="btn">了解更多</a>
+                    </div>
+                </div>
+                <div class="destination-card">
+                    <img src="https://images.unsplash.com/photo-1492571350019-22de08371fd3" alt="东京">
+                    <div class="card-content">
+                        <h3>东京，日本</h3>
+                        <p>传统与现代完美融合的大都市，从古老的寺庙到霓虹闪烁的街道，应有尽有。</p>
+                        <a href="attractions.html#tokyo" class="btn">了解更多</a>
+                    </div>
+                </div>
+                <div class="destination-card">
+                    <img src="https://images.unsplash.com/photo-1518391846015-55a9cc003b25" alt="马尔代夫">
+                    <div class="card-content">
+                        <h3>马尔代夫</h3>
+                        <p>印度洋上的天堂，拥有世界上最美丽的海滩和珊瑚礁，是蜜月和度假的理想之地。</p>
+                        <a href="attractions.html#maldives" class="btn">了解更多</a>
+                    </div>
+                </div>
+                <div class="destination-card">
+                    <img src="https://images.unsplash.com/photo-1485871981521-5b1fd3805eee" alt="纽约">
+                    <div class="card-content">
+                        <h3>纽约，美国</h3>
+                        <p>这座不夜城以其标志性的天际线、多元文化和丰富的艺术场景吸引着全球游客。</p>
+                        <a href="attractions.html#newyork" class="btn">了解更多</a>
+                    </div>
+                </div>
+                <div class="destination-card">
+                    <img src="https://images.unsplash.com/photo-1552083375-1447ce886485" alt="罗马">
+                    <div class="card-content">
+                        <h3>罗马，意大利</h3>
+                        <p>永恒之城承载着2500多年的历史，是古罗马帝国和文艺复兴的见证者。</p>
+                        <a href="attractions.html#rome" class="btn">了解更多</a>
+                    </div>
+                </div>
+                <div class="destination-card">
+                    <img src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6" alt="巴厘岛">
+                    <div class="card-content">
+                        <h3>巴厘岛，印度尼西亚</h3>
+                        <p>印尼的度假天堂，以其壮观的海滩、神秘的寺庙和热情的文化闻名。</p>
+                        <a href="attractions.html#bali" class="btn">了解更多</a>
+                    </div>
+                </div>
+                <div class="destination-card">
+                    <img src="https://images.unsplash.com/photo-1523482580672-f109ba8cb9be" alt="悉尼">
+                    <div class="card-content">
+                        <h3>悉尼，澳大利亚</h3>
+                        <p>澳大利亚最大的城市，以其标志性的歌剧院、海港大桥和美丽的海滩闻名。</p>
+                        <a href="attractions.html#sydney" class="btn">了解更多</a>
+                    </div>
+                </div>
+                <div class="destination-card">
+                    <img src="https://images.unsplash.com/photo-1527631746610-bca00a040d60" alt="开普敦">
+                    <div class="card-content">
+                        <h3>开普敦，南非</h3>
+                        <p>非洲最美丽的城市之一，拥有桌山、好望角和丰富的野生动物资源。</p>
+                        <a href="attractions.html#capetown" class="btn">了解更多</a>
+                    </div>
+                </div>
+                <div class="destination-card">
+                    <img src="https://images.unsplash.com/photo-1483729558449-99ef09a8c325" alt="里约热内卢">
+                    <div class="card-content">
+                        <h3>里约热内卢，巴西</h3>
+                        <p>以狂欢节、基督像和科帕卡巴纳海滩闻名，是南美洲最受欢迎的旅游城市。</p>
+                        <a href="attractions.html#rio" class="btn">了解更多</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+		<section class="travel-experiences">
+		    <h2>旅游体验分享</h2>
+		    <div class="experience-grid">
+		        <div class="experience-card">
+		            <div class="user-info">
+		                <img src="https://tse1-mm.cn.bing.net/th/id/OIP-C.LD8H0--ESKpo2lzOi18XRgHaG6?w=222&h=207&c=7&r=0&o=7&cb=iwp2&pid=1.7&rm=3" alt="用户头像" class="avatar">
+		                <div>
+		                    <h4>张三</h4>
+		                    <p class="location">巴黎 · 2025年5月</p>
+		                </div>
+		            </div>
+		            <img src="https://images.unsplash.com/photo-1431274172761-fca41d930114" alt="巴黎体验" class="experience-img">
+		            <div class="experience-content">
+		                <h3>清晨的埃菲尔铁塔</h3>
+		                <p>"早上6点到达铁塔下，几乎没有游客，金色的阳光洒在铁塔上，我拍到了此行最满意的照片！建议避开下午的人流高峰。"</p>
+		                <div class="tags">
+		                    <span>#避开人群</span>
+		                    <span>#最佳拍摄点</span>
+		                </div>
+		            </div>
+		            <div class="interaction">
+		                <button class="like-btn">👍 128</button>
+		                <button class="comment-btn">💬 评论</button>
+		            </div>
+		        </div>		        
+		        <div class="experience-card">
+		            <div class="user-info">
+		                <img src="https://tse2-mm.cn.bing.net/th/id/OIP-C.4G5iHhsazu9ec-Dn0Th6qQHaHR?w=204&h=200&c=7&r=0&o=7&cb=iwp2&pid=1.7&rm=3" alt="用户头像" class="avatar">
+		                <div>
+		                    <h4>李四</h4>
+		                    <p class="location">马尔代夫 · 2025年3月</p>
+		                </div>
+		            </div>
+		            <img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d" alt="马尔代夫体验" class="experience-img">
+		            <div class="experience-content">
+		                <h3>难忘的夜潜体验</h3>
+		                <p>"参加了度假村组织的夜潜活动，在向导带领下看到了发光的浮游生物和沉睡的海龟，海底世界在夜晚展现出完全不同的面貌！"</p>
+		                <div class="tags">
+		                    <span>#特色活动</span>
+		                    <span>#海洋生态</span>
+		                </div>
+		            </div>
+		            <div class="interaction">
+		                <button class="like-btn">👍 91</button>
+		                <button class="comment-btn">💬 评论</button>
+		            </div>
+		        </div>
+		        <div class="experience-card">
+		            <div class="user-info">
+		                <img src="https://tse3-mm.cn.bing.net/th/id/OIP-C.q18EyOLD6QGltu8MrDFvXQHaHa?w=208&h=208&c=7&r=0&o=7&cb=iwp2&pid=1.7&rm=3" alt="用户头像" class="avatar">
+		                <div>
+		                    <h4>王五</h4>
+		                    <p class="location">东京 · 2025年4月</p>
+		                </div>
+		            </div>
+		            <img src="https://images.unsplash.com/photo-1492571350019-22de08371fd3" alt="东京体验" class="experience-img">
+		            <div class="experience-content">
+		                <h3>本地人推荐的居酒屋</h3>
+		                <p>"在浅草遇到一位热情的日本老爷爷，带我们去了他常去的家庭式居酒屋，品尝了地道的关东煮和清酒，比网红店体验好太多！"</p>
+		                <div class="tags">
+		                    <span>#本地推荐</span>
+		                    <span>#美食探索</span>
+		                </div>
+		            </div>
+		            <div class="interaction">
+		                <button class="like-btn">👍 152</button>
+		                <button class="comment-btn">💬 评论</button>
+		            </div>
+		        </div>
+		    </div>
+		    <div class="share-experience">
+		        <h3>分享您的旅行故事</h3>
+		        <p>您的经验可以帮助其他旅者更好地规划行程</p>
+		        <button class="share-btn"><a href="https://weibo.com/login.php" class="xr">立即分享</a></button>
+		    </div>
+		</section>
+    </div>
+    <footer>
+        <p>&copy; 2025 软件2402小组作业旅游推荐网站. </p>
+    </footer>
+</body>
+</html>

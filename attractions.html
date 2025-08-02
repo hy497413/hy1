@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>景点推荐 - 探索世界</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+        header {
+            background: linear-gradient(135deg, #3498db, #2c3e50);
+            color: white;
+            padding: 1rem 0;
+            text-align: center;
+        }
+        nav {
+            background-color: #2c3e50;
+            padding: 0.5rem 0;
+        }
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+        }
+        nav ul li {
+            margin: 0 1rem;
+        }
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+        nav ul li a:hover {
+            background-color: #3498db;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+        .destination-section {
+            background-color: white;
+            border-radius: 8px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .destination-section h2 {
+            color: #2c3e50;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #3498db;
+        }
+        .attraction {
+            display: flex;
+            margin-bottom: 2rem;
+            gap: 2rem;
+        }
+        .attraction:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+        .attraction-img {
+            flex: 1;
+            min-width: 300px;
+        }
+        .attraction-img img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+        .attraction-content {
+            flex: 2;
+        }
+        .attraction-content h3 {
+            color: #3498db;
+            margin-bottom: 0.5rem;
+        }
+        .attraction-content p {
+            margin-bottom: 1rem;
+        }
+        .tips {
+            background-color: #f8f9fa;
+            padding: 1rem;
+            border-left: 4px solid #3498db;
+            margin-top: 1rem;
+        }
+        footer {
+            background-color: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 1.5rem 0;
+            margin-top: 2rem;
+        }
+        @media (max-width: 768px) {
+            .attraction, .attraction:nth-child(even) {
+                flex-direction: column;
+            }
+            .attraction-img {
+                min-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>探索世界</h1>
+        <p>全球最佳景点推荐</p>
+    </header>
+    <nav>
+        <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="attractions.html">景点推荐</a></li>
+            <li><a href="guide.html">旅游攻略</a></li>
+        </ul>
+    </nav>
+    <div class="container">
+		<section id="paris" class="destination-section">
+		            <h2>巴黎，法国</h2>
+		            <div class="attraction">
+		                <div class="attraction-img">
+		                    <img src="https://images.unsplash.com/photo-1431274172761-fca41d930114" alt="埃菲尔铁塔">
+		                </div>
+		                <div class="attraction-content">
+		                    <h3>埃菲尔铁塔</h3>
+		                    <p>埃菲尔铁塔是巴黎最著名的地标，建于1889年，高324米。您可以乘坐电梯或爬楼梯到达顶层，俯瞰整个巴黎市的美景。</p>
+		                    <p><strong>最佳参观时间：</strong>清晨或傍晚，避开人群并欣赏日出或日落。</p>
+		                    <div class="tips">
+		                        <p><strong>小贴士：</strong>提前在线购票可以节省排队时间。夜晚的铁塔每小时会闪烁5分钟，非常浪漫。</p>
+		                    </div>
+		                </div>
+		            </div>
+		            <div class="attraction">
+		                <div class="attraction-img">
+		                    <img src="https://images.unsplash.com/photo-1499856871958-5b9627545d1a" alt="卢浮宫">
+		                </div>
+		                <div class="attraction-content">
+		                    <h3>卢浮宫</h3>
+		                    <p>世界上最大的艺术博物馆之一，收藏了包括《蒙娜丽莎》、《维纳斯雕像》和《胜利女神像》在内的无数艺术珍品。</p>
+		                    <p><strong>必看展品：</strong>达芬奇的《蒙娜丽莎》、德拉克罗瓦的《自由引导人民》、古埃及文物区。</p>
+		                    <div class="tips">
+		                        <p><strong>小贴士：</strong>周三和周五晚上开放时间延长，游客较少。使用博物馆地图规划路线，避免迷路。</p>
+		                    </div>
+		                </div>
+		            </div>
+		        </section>
+		
+		        <section id="tokyo" class="destination-section">
+		            <h2>东京，日本</h2>
+		            <div class="attraction">
+		                <div class="attraction-img">
+		                    <img src="https://images.unsplash.com/photo-1587596098435-226eb0818bb7?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8VHJhZGl0aW9uYWwlMjB0ZW1wbGUlMjBpbiUyMEFzYWt1c2F8ZW58MHx8MHx8fDA%3D" alt="浅草寺">
+		                </div>
+		                <div class="attraction-content">
+		                    <h3>浅草寺</h3>
+		                    <p>东京最古老、最具代表性的寺庙，入口处的雷门和长长的仲见世商店街是体验日本传统文化的绝佳地点。</p>
+		                    <p><strong>特色体验：</strong>抽签占卜、购买护身符、品尝传统小吃如人形烧和团子。</p>
+		                    <div class="tips">
+		                        <p><strong>小贴士：</strong>清晨前往可以避开人群，体验更宁静的氛围。记得在洗手亭正确净手后再进入寺庙。</p>
+		                    </div>
+		                </div>
+		            </div>
+		            <div class="attraction">
+		                <div class="attraction-img">
+		                    <img src="https://images.unsplash.com/photo-1542051841857-5f90071e7989" alt="涩谷十字路口">
+		                </div>
+		                <div class="attraction-content">
+		                    <h3>涩谷十字路口</h3>
+		                    <p>被称为"世界上最繁忙的十字路口"，每次绿灯亮起时，成千上万的人从四面八方同时穿过马路，场面壮观。</p>
+		                    <p><strong>最佳观赏点：</strong>涩谷站前的星巴克二楼窗户或附近的Mag's Park屋顶观景台。</p>
+		                    <div class="tips">
+		                        <p><strong>小贴士：</strong>傍晚时分灯光亮起时最为震撼。附近的忠犬八公像也是热门拍照点。</p>
+		                    </div>
+		                </div>
+		            </div>
+		        </section>
+		
+		        <section id="maldives" class="destination-section">
+		            <h2>马尔代夫</h2>
+		            <div class="attraction">
+		                <div class="attraction-img">
+		                    <img src="https://images.unsplash.com/photo-1564501049412-61c2a3083791" alt="水上别墅">
+		                </div>
+		                <div class="attraction-content">
+		                    <h3>水上别墅</h3>
+		                    <p>马尔代夫的标志性住宿体验，建在清澈海水之上的豪华别墅，配有私人阳台和直接下海的楼梯。</p>
+		                    <p><strong>特色体验：</strong>清晨在私人阳台看日出，直接从房间下海浮潜，夜晚听着海浪声入睡。</p>
+		                    <div class="tips">
+		                        <p><strong>小贴士：</strong>不同岛屿的水上别墅风格和价格差异很大，提前做好研究选择适合自己的。</p>
+		                    </div>
+		                </div>
+		            </div>
+		            <div class="attraction">
+		                <div class="attraction-img">
+		                    <img src="https://images.unsplash.com/photo-1578922746465-3a80a228f223?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Nnx8bWFsZGl2ZXN8ZW58MHx8MHx8fDA%3D" alt="珊瑚礁浮潜">
+		                </div>
+		                <div class="attraction-content">
+		                    <h3>珊瑚礁浮潜</h3>
+		                    <p>马尔代夫拥有世界上最丰富的海洋生物多样性，浮潜即可近距离观赏五彩斑斓的珊瑚和各种热带鱼。</p>
+		                    <p><strong>最佳浮潜点：</strong>各度假村的"house reef"（房屋礁）、专门的浮潜旅行点如香蕉礁。</p>
+		                    <div class="tips">
+		                        <p><strong>小贴士：</strong>注意潮汐时间，退潮时水流较强。使用防晒衣而非防晒霜保护珊瑚。</p>
+		                    </div>
+		                </div>
+		            </div>
+		        </section>
+		
+		        <section id="newyork" class="destination-section">
+		            <h2>纽约，美国</h2>
+		            <div class="attraction">
+		                <div class="attraction-img">
+		                    <img src="https://images.unsplash.com/photo-1726017842524-d9decfd19953?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTh8fFN0YXR1ZSUyMG9mJTIwTGliZXJ0eSUyMHNreWxpbmV8ZW58MHx8MHx8fDA%3D" alt="自由女神像">
+		                </div>
+		                <div class="attraction-content">
+		                    <h3>自由女神像</h3>
+		                    <p>自由女神像是美国的象征，位于纽约港的自由岛上。这座铜像是法国赠送给美国的礼物，代表自由和民主。</p>
+		                    <p><strong>参观方式：</strong>可乘坐渡轮前往自由岛和埃利斯岛，也可在曼哈顿下城的炮台公园远距离观赏。</p>
+		                    <div class="tips">
+		                        <p><strong>小贴士：</strong>提前预订渡轮票，尤其是在旅游旺季。登上自由女神像的皇冠需要额外预约，名额有限。</p>
+		                    </div>
+		                </div>
+		            </div>
+		            <div class="attraction">
+		                <div class="attraction-img">
+		                    <img src="https://plus.unsplash.com/premium_photo-1698417962678-af644ca707bf?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8Q2VudHJhbCUyMFBhcmslMjBhdXR1bW58ZW58MHx8MHx8fDA%3D" alt="中央公园">
+		                </div>
+		                <div class="attraction-content">
+		                    <h3>中央公园</h3>
+		                    <p>这座843英亩的城市绿洲位于曼哈顿中心，是纽约人休闲放松的好去处。公园内有湖泊、森林、草地、动物园和各种娱乐设施。</p>
+		                    <p><strong>推荐活动：</strong>漫步或骑自行车游览公园，参观贝尔维德尔城堡，在绵羊草原晒太阳，观看百老汇戏院里的莎士比亚戏剧。</p>
+		                    <div class="tips">
+		                        <p><strong>小贴士：</strong>公园很大，建议下载地图或参加导览游。夏季可参加免费音乐会和户外电影放映。</p>
+		                    </div>
+		                </div>
+		            </div>
+		        </section>
+		
+		        <section id="rome" class="destination-section">
+		            <h2>罗马，意大利</h2>
+		            <div class="attraction">
+		                <div class="attraction-img">
+		                    <img src="https://images.unsplash.com/photo-1663787059632-38c53cbb9dfe?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8N3x8Q29sb3NzZXVtJTIwZ29sZGVuJTIwaG91cnxlbnwwfHwwfHx8MA%3D%3D" alt="罗马斗兽场">
+		                </div>
+		                <div class="attraction-content">
+		                    <h3>罗马斗兽场</h3>
+		                    <p>这座建于公元80年的圆形竞技场是古罗马帝国的象征，也是世界上最大的古代竞技场。这里曾举行角斗士比赛、动物狩猎和模拟海战等活动。</p>
+		                    <p><strong>参观亮点：</strong>参观地下层了解角斗士和动物的囚禁场所，登上顶层俯瞰整个竞技场。</p>
+		                    <div class="tips">
+		                        <p><strong>小贴士：</strong>提前购票避免排队。建议参加导览游以了解更多历史背景。附近的帕拉蒂尼山和古罗马广场联票更划算。</p>
+		                    </div>
+		                </div>
+		            </div>
+		            <div class="attraction">
+		                <div class="attraction-img">
+		                    <img src="https://images.unsplash.com/photo-1740198828147-66a3846fdfe4?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8JUU0JUI4JTg3JUU3JUE1JTlFJUU2JUFFJUJGfGVufDB8fDB8fHww" alt="万神殿">
+		                </div>
+		                <div class="attraction-content">
+		                    <h3>万神殿</h3>
+		                    <p>这座保存完好的古罗马神庙建于公元125年，以其巨大的穹顶和中央的圆孔闻名。万神殿曾是供奉罗马诸神的地方，现在是一座教堂。</p>
+		                    <p><strong>建筑奇迹：</strong>穹顶的直径与高度相等，均为43.3米，中央的圆孔（oculus）是神庙唯一的光源。</p>
+		                    <div class="tips">
+		                        <p><strong>小贴士：</strong>免费参观，但需排队。注意圆孔在正午时分会投射阳光，形成壮观的光影效果。拉斐尔等名人安葬于此。</p>
+		                    </div>
+		                </div>
+		            </div>
+		        </section>
+		
+		        <section id="bali" class="destination-section">
+		            <h2>巴厘岛，印度尼西亚</h2>
+		            <div class="attraction">
+		                <div class="attraction-img">
+		                    <img src="https://images.unsplash.com/photo-1708436137498-1b660e94c782?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8VWJ1ZCUyMFBhbGFjZXxlbnwwfHwwfHx8MA%3D%3D" alt="乌布皇宫">
+		                </div>
+		                <div class="attraction-content">
+		                    <h3>乌布皇宫</h3>
+		                    <p>这座建于16世纪的皇家宫殿是乌布的文化中心，宫殿建筑精美，雕刻细致，每天晚上还会有传统舞蹈表演。</p>
+		                    <p><strong>文化体验：</strong>参观宫殿建筑群，欣赏传统巴厘岛建筑艺术，参加舞蹈表演或绘画课程。</p>
+		                    <div class="tips">
+		                        <p><strong>小贴士：</strong>进入宫殿需穿着得体，可租用纱笼。舞蹈表演通常在19:30开始，门票可在现场购买。</p>
+		                    </div>
+		                </div>
+		            </div>
+		            <div class="attraction">
+		                <div class="attraction-img">
+		                    <img src="https://images.unsplash.com/photo-1565970141927-d4591950032e?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8VGlydGElMjBFbXB1bCUyMFRlbXBsZXxlbnwwfHwwfHx8MA%3D%3D" alt="圣泉寺">
+		                </div>
+		                <div class="attraction-content">
+		                    <h3>圣泉寺</h3>
+		                    <p>这座拥有1000多年历史的印度教寺庙以其神圣的泉水闻名。信徒们会在泉水中沐浴，认为这样可以净化身心。</p>
+		                    <p><strong>特色体验：</strong>观看信徒沐浴仪式，参与圣水祈福仪式（需跟随导游）。</p>
+		                    <div class="tips">
+		                        <p><strong>小贴士：</strong>进入寺庙需穿着得体，可租用纱笼。沐浴时需遵循工作人员指示，注意安全。</p>
+		                    </div>
+		                </div>
+		            </div>
+		        </section>
+        <section id="sydney" class="destination-section">
+            <h2>悉尼，澳大利亚</h2>
+            <div class="attraction">
+                <div class="attraction-img">
+                    <img src="https://images.unsplash.com/photo-1523482580672-f109ba8cb9be" alt="悉尼歌剧院">
+                </div>
+                <div class="attraction-content">
+                    <h3>悉尼歌剧院</h3>
+                    <p>悉尼歌剧院是20世纪最具标志性的建筑之一，其独特的帆形设计使其成为澳大利亚的象征。这座建筑不仅是表演艺术中心，也是悉尼港的亮点。</p>
+                    <p><strong>参观亮点：</strong>参加导览游了解建筑历史和设计，观看一场演出，或在歌剧酒吧享用美食欣赏海港美景。</p>
+                    <div class="tips">
+                        <p><strong>小贴士：</strong>提前预订导览游，特别是中文讲解场次。傍晚时分可以同时欣赏日落和灯光亮起的歌剧院。</p>
+                    </div>
+                </div>
+            </div>
+            <div class="attraction">
+                <div class="attraction-img">
+                    <img src="https://images.unsplash.com/photo-1557511073-9bb8018e3ff3?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OHx8Qm9uZGklMjBCZWFjaHxlbnwwfHwwfHx8MA%3D%3D" alt="邦迪海滩">
+                </div>
+                <div class="attraction-content">
+                    <h3>邦迪海滩</h3>
+                    <p>悉尼最著名的海滩，以其金色的沙滩、完美的海浪和充满活力的海滨文化而闻名。这里是冲浪者的天堂，也是享受阳光和海景的理想地点。</p>
+                    <p><strong>特色体验：</strong>学习冲浪课程，沿着邦迪到库吉海岸步道徒步，在周末集市购物，或在海滩边的咖啡馆享用早午餐。</p>
+                    <div class="tips">
+                        <p><strong>小贴士：</strong>注意海滩上的旗帜标识，在救生员监督的区域游泳。夏季周末人潮拥挤，建议上午前往。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="capetown" class="destination-section">
+            <h2>开普敦，南非</h2>
+            <div class="attraction">
+                <div class="attraction-img">
+                    <img src="https://images.unsplash.com/photo-1591303872989-2640dc28185b?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8VGFibGUlMjBNb3VudGFpbnxlbnwwfHwwfHx8MA%3D%3D" alt="桌山">
+                </div>
+                <div class="attraction-content">
+                    <h3>桌山</h3>
+                    <p>桌山是开普敦的标志性自然地标，因其平坦如桌面的山顶而得名。乘坐旋转缆车登顶可360度俯瞰开普敦市区、罗本岛和大西洋的壮丽景色。</p>
+                    <p><strong>特色体验：</strong>乘坐缆车登顶，徒步不同难度的登山路线，观赏独特的凡波斯植被和岩蹄兔。</p>
+                    <div class="tips">
+                        <p><strong>小贴士：</strong>缆车运营受天气影响，提前查看官网。早晨通常云雾较少，是参观的最佳时间。山顶温差大，带件外套。</p>
+                    </div>
+                </div>
+            </div>
+            <div class="attraction">
+                <div class="attraction-img">
+                    <img src="https://images.unsplash.com/photo-1714569745823-6f6dd65e01fc?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTR8fENhcGUlMjBvZiUyMEdvb2QlMjBIb3BlJTIwY2xpZmZzfGVufDB8fDB8fHww" alt="好望角">
+                </div>
+                <div class="attraction-content">
+                    <h3>好望角</h3>
+                    <p>非洲大陆西南端的著名岬角，历史上是欧洲通往东方的海上必经之路。如今是好望角自然保护区的核心区域，拥有壮观的悬崖景观和丰富的野生动植物。</p>
+                    <p><strong>参观亮点：</strong>在开普角灯塔俯瞰两大洋交汇处，寻找狒狒、鸵鸟等野生动物，参观迪亚士纪念碑。</p>
+                    <div class="tips">
+                        <p><strong>小贴士：</strong>风大时注意安全。保护区内禁止喂食动物。可结合西蒙镇观看非洲企鹅一同游览。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="rio" class="destination-section">
+            <h2>里约热内卢，巴西</h2>
+            <div class="attraction">
+                <div class="attraction-img">
+                    <img src="https://images.unsplash.com/photo-1516834611397-8d633eaec5d0?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OHx8Q2hyaXN0JTIwdGhlJTIwUmVkZWVtZXIlMjBzdGF0dWV8ZW58MHx8MHx8fDA%3D" alt="基督像">
+                </div>
+                <div class="attraction-content">
+                    <h3>基督像</h3>
+                    <p>世界新七大奇迹之一，高38米的基督救世主雕像耸立在710米高的科尔科瓦多山顶，张开双臂俯瞰整个里约热内卢市。</p>
+                    <p><strong>参观方式：</strong>乘坐小火车或面包车登山，徒步攀登(适合有经验的徒步者)，直升机观光。</p>
+                    <div class="tips">
+                        <p><strong>小贴士：</strong>提前购票避免排队。清晨或傍晚游客较少且光线适合拍照。多云天气可能会影响视野。</p>
+                    </div>
+                </div>
+            </div>
+            <div class="attraction">
+                <div class="attraction-img">
+                    <img src="https://images.unsplash.com/photo-1677099531490-c286d5ef13aa?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTZ8fENvcGFjYWJhbmElMjBiZWFjaHxlbnwwfHwwfHx8MA%3D%3D" alt="科帕卡巴纳海滩">
+                </div>
+                <div class="attraction-content">
+                    <h3>科帕卡巴纳海滩</h3>
+                    <p>世界上最著名的海滩之一，长达4公里的新月形沙滩以其白色的沙子、标志性的波浪图案人行道和充满活力的海滨生活而闻名。</p>
+                    <p><strong>特色体验：</strong>沙滩排球、海滨跑步、品尝新鲜椰子水、欣赏日落，体验里约的夜生活。</p>
+                    <div class="tips">
+                        <p><strong>小贴士：</strong>注意保管贵重物品，避免携带过多现金。海滩小贩众多，可以礼貌拒绝。周末海滩最为热闹。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+    <footer>
+        <p>&copy; 2025 软件2402小组作业旅游推荐网站. </p>
+    </footer>
+</body>
+</html>

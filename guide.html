@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>旅游攻略 - 探索世界</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+        header {
+            background: linear-gradient(135deg, #3498db, #2c3e50);
+            color: white;
+            padding: 1rem 0;
+            text-align: center;
+        }
+        nav {
+            background-color: #2c3e50;
+            padding: 0.5rem 0;
+        }
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+        }
+        nav ul li {
+            margin: 0 1rem;
+        }
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+        nav ul li a:hover {
+            background-color: #3498db;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+        .guide-section {
+            background-color: white;
+            border-radius: 8px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .guide-section h2 {
+            color: #2c3e50;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #3498db;
+        }
+        .guide-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 1.5rem;
+        }
+        .guide-card {
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            padding: 1.5rem;
+            transition: transform 0.3s;
+        }
+        .guide-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+        }
+        .guide-card h3 {
+            color: #3498db;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+        .guide-card h3 i {
+            margin-right: 0.5rem;
+            font-size: 1.2rem;
+        }
+        .guide-card ul {
+            list-style-position: inside;
+            margin-left: 0.5rem;
+        }
+        .guide-card li {
+            margin-bottom: 0.5rem;
+        }
+        .faq-item {
+            margin-bottom: 1.5rem;
+        }
+        .faq-question {
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+        }
+        .faq-question:before {
+            content: "Q: ";
+            color: #3498db;
+            font-weight: bold;
+            margin-right: 0.5rem;
+        }
+        .faq-answer {
+            padding-left: 1.5rem;
+            border-left: 3px solid #3498db;
+            margin-top: 0.5rem;
+        }
+        .faq-answer:before {
+            content: "A: ";
+            color: #2ecc71;
+            font-weight: bold;
+        }
+        footer {
+            background-color: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 1.5rem 0;
+            margin-top: 2rem;
+        }
+        .highlight {
+            background-color: #fffde7;
+            padding: 0.2rem 0.4rem;
+            border-radius: 3px;
+        }
+        .season-guide {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        .season-card {
+            flex: 1;
+            min-width: 250px;
+            padding: 1.5rem;
+            border-radius: 8px;
+            color: white;
+        }
+        .spring { background: linear-gradient(135deg, #4CAF50, #81C784); }
+        .summer { background: linear-gradient(135deg, #2196F3, #64B5F6); }
+        .autumn { background: linear-gradient(135deg, #FF9800, #FFB74D); }
+        .winter { background: linear-gradient(135deg, #607D8B, #90A4AE); }
+        .season-card h3 {
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+        .packing-list {
+            columns: 2;
+            column-gap: 2rem;
+        }
+        .app-recommendation {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding: 1rem;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .app-icon {
+            width: 50px;
+            height: 50px;
+            background-color: #eee;
+            border-radius: 10px;
+            margin-right: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+        }
+        .app-content {
+            flex: 1;
+        }
+        .app-content h4 {
+            margin-bottom: 0.3rem;
+        }
+        .app-content p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        .quote {
+            font-style: italic;
+            padding: 1.5rem;
+            background-color: #f8f9fa;
+            border-left: 4px solid #3498db;
+            margin: 1.5rem 0;
+        }
+        .quote-author {
+            text-align: right;
+            font-weight: bold;
+            margin-top: 0.5rem;
+        }
+        @media (max-width: 768px) {
+            .packing-list {
+                columns: 1;
+            }
+            .season-guide {
+                flex-direction: column;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+</head>
+<body>
+    <header>
+        <h1>探索世界</h1>
+        <p>全面旅游攻略与实用贴士</p>
+    </header>
+    <nav>
+        <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="attractions.html">景点推荐</a></li>
+            <li><a href="guide.html">旅游攻略</a></li>
+        </ul>
+    </nav>
+    <div class="container">
+        <section class="guide-section">
+            <h2><i class="fas fa-suitcase"></i> 行前准备大全</h2>
+            <div class="guide-grid">
+                <div class="guide-card">
+                    <h3><i class="fas fa-passport"></i> 证件与文件</h3>
+                    <ul>
+                        <li>护照/身份证原件及复印件（分开存放）</li>
+                        <li>签证材料及电子版备份</li>
+                        <li>机票、酒店预订确认单</li>
+                        <li>旅行保险单及紧急联系方式</li>
+                        <li>国际驾照（如需租车）</li>
+                        <li>学生证/教师证等优惠证件</li>
+                        <li>重要联系人信息清单</li>
+                    </ul>
+                </div>
+                <div class="guide-card">
+                    <h3><i class="fas fa-laptop"></i> 电子设备</h3>
+                    <ul>
+                        <li>手机及防水套</li>
+                        <li>相机、备用电池和存储卡</li>
+                        <li>通用转换插头（多国适用）</li>
+                        <li>大容量移动电源（注意航空公司限制）</li>
+                        <li>便携式Wi-Fi设备或SIM卡</li>
+                        <li>防水蓝牙音箱（海滩适用）</li>
+                        <li>电子书阅读器或平板电脑</li>
+                    </ul>
+                </div>
+                <div class="guide-card">
+                    <h3><i class="fas fa-briefcase-medical"></i> 健康与安全</h3>
+                    <ul>
+                        <li>个人常用药品（处方药备足量）</li>
+                        <li>小型急救包（创可贴、消毒用品等）</li>
+                        <li>防蚊虫用品（热带地区必备）</li>
+                        <li>防晒霜和晒后修复</li>
+                        <li>便携式水净化器或净水药片</li>
+                        <li>旅行装洗手液和湿巾</li>
+                        <li>健康声明表（疫情期间）</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <h3 style="margin-top: 2rem;">四季旅行装备指南</h3>
+            <div class="season-guide">
+                <div class="season-card spring">
+                    <h3>春季旅行</h3>
+                    <ul>
+                        <li>轻便防风外套</li>
+                        <li>可叠穿的多层次衣物</li>
+                        <li>防雨装备（折叠伞/雨衣）</li>
+                        <li>抗过敏药物（花粉季）</li>
+                        <li>舒适的徒步鞋</li>
+                        <li>相机备用电池（低温耗电快）</li>
+                    </ul>
+                </div>
+                <div class="season-card summer">
+                    <h3>夏季旅行</h3>
+                    <ul>
+                        <li>速干透气衣物</li>
+                        <li>宽檐帽和太阳镜</li>
+                        <li>高倍数防水防晒霜</li>
+                        <li>便携小风扇或喷雾瓶</li>
+                        <li>水壶或保温杯（保持冷水）</li>
+                        <li>泳衣和沙滩装备</li>
+                    </ul>
+                </div>
+                <div class="season-card autumn">
+                    <h3>秋季旅行</h3>
+                    <ul>
+                        <li>保暖中层衣物</li>
+                        <li>防风防雨外套</li>
+                        <li>舒适耐磨的靴子</li>
+                        <li>手套和围巾（早晚温差大）</li>
+                        <li>保湿护肤品</li>
+                        <li>相机和三脚架（拍秋色）</li>
+                    </ul>
+                </div>
+                <div class="season-card winter">
+                    <h3>冬季旅行</h3>
+                    <ul>
+                        <li>保暖内衣和羽绒服</li>
+                        <li>防滑保暖的雪地靴</li>
+                        <li>保暖帽、手套和围巾</li>
+                        <li>便携暖宝宝</li>
+                        <li>护唇膏和保湿霜</li>
+                        <li>防雾擦镜布（戴眼镜者）</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="quote">
+                "旅行真正的快乐不在于目的地，而在于它的过程。遇见不同的人，遭遇到奇奇怪怪的事，克服种种的困难，听听不同的语言，在我都是很大的快乐。"
+                <div class="quote-author">—— 三毛</div>
+            </div>
+        </section>
+
+        <section class="guide-section">
+            <h2><i class="fas fa-coins"></i> 预算规划与省钱技巧</h2>
+            <div class="guide-grid">
+                <div class="guide-card">
+                    <h3><i class="fas fa-plane"></i> 交通省钱</h3>
+                    <ul>
+                        <li>使用机票比价网站（Skyscanner、Kayak）</li>
+                        <li>设置价格提醒，抓住降价时机</li>
+                        <li>考虑红眼航班或非周末出行</li>
+                        <li>使用里程积分兑换免费机票</li>
+                        <li>研究当地交通通票是否划算</li>
+                        <li>步行或租自行车探索城市</li>
+                        <li>拼车服务比出租车更经济</li>
+                    </ul>
+                </div>
+                <div class="guide-card">
+                    <h3><i class="fas fa-hotel"></i> 住宿技巧</h3>
+                    <ul>
+                        <li>民宿通常比酒店性价比更高</li>
+                        <li>长住可协商折扣（一周以上）</li>
+                        <li>选择带厨房的住宿自己做饭</li>
+                        <li>关注酒店直接预订的优惠</li>
+                        <li>考虑大学宿舍（假期开放）</li>
+                        <li>宗教机构提供的廉价住宿</li>
+                        <li>换宿或打工换住宿机会</li>
+                    </ul>
+                </div>
+                <div class="guide-card">
+                    <h3><i class="fas fa-utensils"></i> 餐饮节省</h3>
+                    <ul>
+                        <li>当地市场购买新鲜食材</li>
+                        <li>午餐吃主餐（通常比晚餐便宜）</li>
+                        <li>寻找当地人常去的小餐馆</li>
+                        <li>利用酒店免费早餐吃饱</li>
+                        <li>自带水壶减少饮料支出</li>
+                        <li>尝试街头小吃体验地道风味</li>
+                        <li>超市购买半成品加热</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <h3 style="margin-top: 2rem;">旅行必备APP推荐</h3>
+            <div class="app-recommendation">
+                <div class="app-icon" style="background-color: #FF5722;">
+                    <i class="fas fa-map-marked-alt"></i>
+                </div>
+                <div class="app-content">
+                    <h4>Google Maps</h4>
+                    <p>离线地图、公共交通路线、附近餐厅评分，旅行导航必备神器</p>
+                </div>
+            </div>
+            <div class="app-recommendation">
+                <div class="app-icon" style="background-color: #2196F3;">
+                    <i class="fas fa-language"></i>
+                </div>
+                <div class="app-content">
+                    <h4>Google Translate</h4>
+                    <p>实时翻译、拍照翻译、对话模式，打破语言障碍</p>
+                </div>
+            </div>
+            <div class="app-recommendation">
+                <div class="app-icon" style="background-color: #FF9800;">
+                    <i class="fas fa-wallet"></i>
+                </div>
+                <div class="app-content">
+                    <h4>XE Currency</h4>
+                    <p>实时汇率换算，支持离线模式，购物比价好帮手</p>
+                </div>
+            </div>
+            <div class="app-recommendation">
+                <div class="app-icon" style="background-color: #4CAF50;">
+                    <i class="fas fa-route"></i>
+                </div>
+                <div class="app-content">
+                    <h4>Rome2rio</h4>
+                    <p>输入起点和终点，提供所有可能的交通方式及价格比较</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="guide-section">
+            <h2><i class="fas fa-question-circle"></i> 旅行常见问题与解决方案</h2>
+            <div class="faq-item">
+                <div class="faq-question">如何应对旅行中的语言障碍？</div>
+                <div class="faq-answer">
+                    <p>提前下载好翻译APP如Google Translate的离线包，学习一些基本的当地语言短语（如"你好"、"谢谢"、"多少钱"、"救命"等）。选择旅游区通常英语普及率较高，或者寻找有中文服务的旅行社和导游。准备一个写有关键信息的卡片（如酒店地址、过敏信息等）。肢体语言、图片和微笑是通用的沟通方式。遇到复杂情况可以寻求酒店前台帮助。</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">独自旅行如何保证安全？</div>
+                <div class="faq-answer">
+                    <p>研究目的地安全情况，避免高风险区域。选择正规住宿并查看评价，告知家人朋友你的行程。分散存放现金和卡片，使用隐形腰包。避免夜间独自前往偏僻地区，不轻易透露独自旅行信息。信任直觉，遇到不舒服情况立即离开。参加免费步行团认识其他旅行者。定期与家人联系，分享实时位置。学习当地紧急电话号码和使馆联系方式。</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">如何高效打包行李？</div>
+                <div class="faq-answer">
+                    <p>使用打包清单避免遗漏，卷起衣物节省空间。按天数准备衣物而非件数，选择可混搭的中性色系。利用鞋内空间塞袜子等小物件。重要物品和一天换洗衣物随身携带。液体用品用密封袋包装，放在易取位置。电子设备集中存放并标记充电线。准备一个空折叠包备用。称重行李避免超重罚款。最后放入机场安检需要取出的物品。</p>
+                    <div class="packing-list">
+                        <h4>打包清单示例：</h4>
+                        <ul>
+                            <li>3-5套可混搭衣物</li>
+                            <li>1件保暖外套</li>
+                            <li>2双鞋（1舒适步行+1正式）</li>
+                            <li>5双袜子+内衣</li>
+                            <li>睡衣/家居服</li>
+                            <li>洗漱用品旅行装</li>
+                            <li>迷你医药包</li>
+                            <li>电子设备及充电器</li>
+                            <li>旅行证件及复印件</li>
+                            <li>水壶+零食</li>
+                            <li>旅行枕+眼罩</li>
+                            <li>折叠伞/雨衣</li>
+                            <li>笔+小笔记本</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">如何避免成为旅游诈骗的目标？</div>
+                <div class="faq-answer">
+                    <p>提前研究目的地常见骗局（如出租车不打表、假导游、过度热情的"帮手"等）。只使用正规旅行社和交通工具。对"免费"礼物或服务保持警惕，通常后续会要求付费。在拥挤场所保管好财物，使用防扒包。不随意签署不明文件。购物时确认价格单位，要求收据。换汇只在银行或正规兑换点。谨慎使用公共Wi-Fi进行金融操作。记住：<span class="highlight">如果好得不像真的，那很可能就是骗局</span>。</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">旅行中遇到紧急医疗情况怎么办？</div>
+                <div class="faq-answer">
+                    <p>立即联系当地紧急医疗服务（欧洲112，美国911等）。如有旅行保险，联系保险公司获取推荐医院和费用担保。语言不通时请酒店或使馆协助。随身携带重要医疗信息（血型、过敏史、常用药）。慢性病患者携带足够药量及处方复印件。在发展中国家注意饮食卫生，只饮用瓶装水。被动物抓咬及时就医。购买包含医疗运送的全面旅行保险。</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">如何应对时差反应？</div>
+                <div class="faq-answer">
+                    <p>出发前几天逐步调整作息（向东飞早睡早起，向西飞晚睡晚起）。飞行中多喝水，避免酒精和咖啡因。到达后立即按当地时间作息，白天尽量接触阳光。前几天避免安排重要活动，适当小憩但不超过30分钟。必要时短期使用褪黑素（咨询医生）。轻度运动和有规律进餐帮助调整生物钟。通常每跨越1个时区需要1天适应，对自己耐心些。</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">带孩子旅行有哪些注意事项？</div>
+                <div class="faq-answer">
+                    <p>准备充足娱乐物品（书籍、玩具、电子设备）。携带儿童常用药和医疗记录复印件。选择家庭友好型住宿（婴儿床、厨房设施）。安排充足休息时间和灵活行程。准备熟悉的零食应对口味不适应。给孩子佩戴写有联系方式的腕带。研究目的地儿童优惠政策。准备应急方案（如走散后的集合点）。选择直飞航班减少转机压力。记住：孩子的节奏比观光打卡更重要。</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="guide-section">
+            <h2><i class="fas fa-lightbulb"></i> 旅行达人小贴士</h2>
+            <div class="guide-grid">
+                <div class="guide-card">
+                    <h3><i class="fas fa-camera"></i> 摄影技巧</h3>
+                    <ul>
+                        <li>黄金时段拍摄（日出后1小时/日落前1小时）</li>
+                        <li>使用当地人做前景增加画面故事性</li>
+                        <li>尝试不同角度（俯拍、仰拍、细节特写）</li>
+                        <li>早出晚归避开人群</li>
+                        <li>学习基本构图法则（三分法、引导线等）</li>
+                        <li>备份照片到云端或移动硬盘</li>
+                        <li>尊重当地摄影禁忌（如某些宗教场所）</li>
+                    </ul>
+                </div>
+                <div class="guide-card">
+                    <h3><i class="fas fa-subway"></i> 当地交通</h3>
+                    <ul>
+                        <li>研究城市交通卡是否划算</li>
+                        <li>下载当地交通APP获取实时信息</li>
+                        <li>高峰时段避免地铁等拥挤交通工具</li>
+                        <li>学习基本乘车礼仪（如东京地铁不大声说话）</li>
+                        <li>记下出租车公司电话以备急需</li>
+                        <li>租自行车是探索城市的好方式</li>
+                        <li>步行是最好的城市探索方式</li>
+                    </ul>
+                </div>
+                <div class="guide-card">
+                    <h3><i class="fas fa-gift"></i> 纪念品选购</h3>
+                    <ul>
+                        <li>比较价格，通常景区外更便宜</li>
+                        <li>注意海关限制（食品、动植物制品等）</li>
+                        <li>购买小型轻便易携带的物品</li>
+                        <li>收集货币硬币、明信片等低成本纪念品</li>
+                        <li>体验类纪念品（烹饪课、手工艺课）更有意义</li>
+                        <li>免税购物记得保留收据和填写表格</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="quote">
+                "旅行是一种学习，它给你用一双婴儿的眼睛去看世界，去看不同的社会，让你变得更宽容，让你理解不同的价值观，让你更好地懂得去爱、去珍惜。"
+                <div class="quote-author">—— 毕淑敏</div>
+            </div>
+        </section>
+    </div>
+    <footer>
+        <p>&copy; 2025 软件2402小组作业旅游推荐网站. </p>
+    </footer>
+</body>
+</html>
